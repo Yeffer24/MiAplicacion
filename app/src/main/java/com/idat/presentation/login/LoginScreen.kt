@@ -1,6 +1,7 @@
 package com.idat.presentation.login
 
 import android.app.Activity
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -71,7 +72,7 @@ fun LoginScreen(navController: NavController, viewModel: LoginViewModel = hiltVi
 
     if (loginExitoso) {
         LaunchedEffect(Unit) {
-            navController.navigate("catalogo") {
+            navController.navigate("verificacion/${Uri.encode(email)}") {
                 popUpTo("login") { inclusive = true }
             }
         }

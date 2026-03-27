@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.idat.presentation.login.LoginScreen
+import com.idat.presentation.login.VerificacionScreen
 import com.idat.presentation.registro.RegistroScreen
 import com.idat.presentation.catalogo.CatalogoScreen
 import com.idat.presentation.carrito.CarritoScreen
@@ -22,6 +23,10 @@ import com.idat.presentation.ayuda.AyudaScreen
 fun AppNavigation(navController: NavHostController) {
     NavHost(navController = navController, startDestination = "login") {
         composable("login") { LoginScreen(navController) }
+        composable(
+            route = "verificacion/{email}",
+            arguments = listOf(navArgument("email") { type = NavType.StringType })
+        ) { VerificacionScreen(navController) }
         composable("registro") { RegistroScreen(navController) }
         composable("catalogo") { CatalogoScreen(navController) }
         composable("carrito") { CarritoScreen(navController) }
